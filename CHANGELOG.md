@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `.github/dependabot.yml`: weekly Dependabot version updates for npm and GitHub Actions (one
+  grouped PR per ecosystem) with a 7-day cooldown
 - `docs/decisions/0001-keep-a2ui-render-layer.md`: ADR recording the decision to keep A2UI as the
   render layer (bet on the protocol, not the `@a2ui/react` renderer; no dual-render hedge), with
   revisit triggers tracked in #4. From a 2026-07 A2UI-vs-Vercel-json-render deep-research pass.
