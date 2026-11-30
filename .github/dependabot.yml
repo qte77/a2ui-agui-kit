@@ -18,6 +18,12 @@ updates:
       # entry once typescript-eslint supports the next major.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+      # package.json pins the optional peer "@a2ui/react" to ">=0.10.1 <0.11" on purpose. 0.15.0 drops
+      # A2UIProvider, A2UIRenderer, initializeDefaultCatalog, defaultTheme, Theme and useA2UIActions,
+      # which src/react and its test import, so typecheck fails (seen on #16). Drop this entry with the
+      # migration to 0.15+ (#17).
+      - dependency-name: "@a2ui/react"
+        versions: [">=0.11"]
     groups:
       npm-deps:
         patterns: ["*"]
