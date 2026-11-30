@@ -12,6 +12,12 @@ updates:
       default-days: 7
     commit-message:
       prefix: "chore(deps)"
+    ignore:
+      # typescript-eslint 8.73.0 declares peer typescript ">=4.8.4 <6.1.0", so a TypeScript major
+      # bump fails `npm ci` with ERESOLVE (seen on #14, typescript 6.0.3 -> 7.0.2). Drop this
+      # entry once typescript-eslint supports the next major.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-deps:
         patterns: ["*"]

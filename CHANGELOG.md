@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `.github/dependabot.yml`: npm updates skip TypeScript major versions. typescript-eslint 8.73.0
+  accepts typescript below 6.1.0 only, so the 7.0.2 bump in #14 failed `npm ci` with ERESOLVE. Minor
+  and patch updates still come through.
 - CI and the npm publish workflow set up Node 24 instead of 22 (estate move to Node 24 only); CONTRIBUTING says Node.js 24+. The package still declares no `engines`, so consumers are not restricted. `packages: write` moves from the publish workflow's top level to its one job.
 - Version 0.3.0: restore **functional depth** to `styles/a2ui.css` — cards, the loading skeleton,
   and the "working" chip regain `box-shadow: var(--shadow-card)`, and the skeleton's loading
