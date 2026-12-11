@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `src/contract.ts`: the three custom `.refine()` messages (component type count,
+  Card `child`, acyclic tree) use zod 4's `error` option instead of the deprecated `message`.
+  The text is unchanged. typescript-eslint 8.74 reports `message` as `no-deprecated`, which
+  failed lint on the grouped npm update. New tests check that each message reaches the parse
+  issues.
 - `.github/dependabot.yml`: npm updates skip TypeScript major versions. typescript-eslint 8.73.0
   accepts typescript below 6.1.0 only, so the 7.0.2 bump in #14 failed `npm ci` with ERESOLVE. Minor
   and patch updates still come through.
